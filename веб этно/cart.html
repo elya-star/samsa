@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Корзина - Этно-Магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+     * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .osnovki {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .razdel {
+            padding: 80px 0;
+        }
+
+        .razdel {
+            font-size: 2.5rem;
+            color: #f4a261;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .razdel::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: #f4a261;
+            margin: 15px auto;
+        }
+
+        header {
+            background-color: #111;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logotipchik {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f4a261;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+      nav a:hover, nav a.active {
+            color: #f4a261;
+            background-color: rgba(244, 162, 97, 0.1);
+        }
+     .btn {
+            background-color: #f4a261;
+            color: #111;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e07b39;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #f4a261;
+            color: #f4a261;
+        }
+
+        .btn-outline:hover {
+            background-color: #f4a261;
+            color: #111;
+        }
+
+        .cart-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+        }
+
+        .cart-items {
+            flex: 2;
+            min-width: 300px;
+        }
+
+        .cart-summary {
+            flex: 1;
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 25px;
+            height: fit-content;
+        }
+    .cart-item {
+            display: flex;
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 20px;
+            margin-bottom: 20px;
+            align-items: center;
+        }
+
+        .cart-item-image {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 15px;
+            margin-right: 20px;
+        }
+
+        .cart-item-details {
+            flex: 1;
+        }
+
+        .cart-item-title {
+            color: #f4a261;
+            margin-bottom: 10px;
+        }
+
+        .cart-item-price {
+            font-weight: 600;
+            color: #f4a261;
+        }
+    .quantity-controls {
+            display: flex;
+            align-items: center;
+            margin: 10px 0;
+        }
+
+        .quantity-btn {
+            background-color: #333;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .quantity {
+            margin: 0 15px;
+            font-weight: 600;
+        }
+    .remove-btn {
+            background: none;
+            color: #ff6b6b;
+            font-size: 0.9rem;
+        }
+
+        .cart-summary h3 {
+            color: #f4a261;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #333;
+        }
+
+        .summary-total {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #f4a261;
+            margin-top: 15px;
+            border-top: 2px solid #333;
+            padding-top: 15px;
+        }
+    .empty-cart {
+            text-align: center;
+            padding: 50px 0;
+        }
+
+        .empty-cart p {
+            margin-bottom: 30px;
+            font-size: 1.2rem;
+        }
+
+        .osnovki {
+            background-color: #111;
+            padding: 50px 0 20px;
+            color: #ccc;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+     .podval h3 {
+            color: #f4a261;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .podval ul li {
+            margin-bottom: 10px;
+        }
+
+        .podval ul li a:hover {
+            color: #f4a261;
+        }
+
+        .ssylki {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .ssylki a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #1e1e1e;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .ssylki a:hover {
+            background-color: #f4a261;
+            transform: translateY(-3px);
+        }
+
+        .prava {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+     @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .cart-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .cart-item-image {
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+
+
+.map-btn{
+display:inline-block;
+padding:6px 12px;
+font-size:14px;
+border-radius:15px;
+background:#f4a261;
+color:#111;
+margin-top:5px;
+}
+
+.map-btn:hover{
+background:#e07b39;
+}
+
+
+    </style>
+</head>
+<body>
+    <header>
+        <div class="osnovki">
+            <a href="index.html" class="logotipchik">Этно-Магазин</a>
+            <nav>
+                <ul>
+            <li><a href="index.html">Главная</a></li>
+                  <li><a href="products.html">Товары</a></li>
+              <li><a href="cart.html" class="active">Корзина</a></li>
+              <li><a href="booking.html">Бронирование</a></li>
+               <li><a href="delivery.html">Доставка</a></li>
+                    <li><a href="reviews.html">Отзывы</a></li>
+                </ul>
+    </nav>
+        </div>
+    </header>
+ <main>
+        <section>
+     <div class="osnovki">
+          <h2 class="razdel">Корзина покупок</h2>
+                
+ <div id="emptyCart" class="empty-cart" style="display: none;">
+         <p>Ваша корзина пуста</p>
+         <a href="products.html" class="btn">Перейти к товарам</a>
+     </div>
+<div id="cartContent" class="cart-container">
+    <div class="cart-items" id="cartItems">
+     </div>       
+      <div class="cart-summary">
+        <h3>Итого</h3>
+        <div class="summary-row">
+              <span>Товары (<span id="itemsCount">0</span>)</span>
+                            <span id="subtotal">0с</span>
+            </div>
+                        <div class="summary-row">
+                            <span>Доставка</span>
+                            <span id="deliveryCost">500с</span>
+                        </div>
+                        <div class="summary-row summary-total">
+      <span>К оплате</span>
+                            <span id="total">500с</span>
+                        </div>
+<button class="btn" style="width: 100%; margin-top: 20px;" onclick="checkout()">Оформить заказ</button>
+    </div>
+     </div>
+            </div>
+        </section>
+    </main>
+<footer>
+        <div class="osnovki">
+            <div class="footer-content">
+<div class="podval">
+<h3>Этно-Магазин</h3>
+<p>Уникальные изделия ручной работы со всего мира. Мы предлагаем аутентичные товары, созданные мастерами с любовью к традициям.</p>
+
+                </div>
+     <div class="podval">
+                    <h3>Категории</h3>
+                    <ul>
+                        <li><a href="#">Одежда</a></li>
+                        <li><a href="#">Аксессуары</a></li>
+                        <li><a href="#">Украшения</a></li>
+                        <li><a href="#">Декор</a></li>
+                        <li><a href="#">Сувениры</a></li>
+                    </ul>
+                </div>
+                <div class="podval">
+                    <h3>Помощь</h3>
+                    <ul>
+                        <li><a href="delivery.html">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                    </ul>
+                </div>
+                <div class="podval">
+                    <h3>Контакты</h3>
+                    <ul>
+                       <li>Телефон: (501) 358-123</li>
+                        <li>
+<a href="https://www.instagram.com/peri_etno.kg?igsh=MWJ6amF5YzhudTJucw==" target="_blank">
+Instagram: @peri_etno.kg
+</a>
+</li>
+    <li>
+Адрес: г. Бишкек, ул. Ахунбаева 109
+<br><br>
+<a href="https://maps.google.com/?q=Ахунбаева+109,+Бишкек"
+target="_blank"
+class="map-btn">
+📍 Карта
+</a>
+</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="prava">
+                <p>&copy; 2026 Этно-Магазин. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+loadCartItems();
+        });
+function loadCartItems() {
+const cart = JSON.parse(localStorage.getItem('cart')) || [];
+const cartItems = document.getElementById('cartItems');
+            const emptyCart = document.getElementById('emptyCart');
+const cartContent = document.getElementById('cartContent');
+if (cart.length === 0) {
+                cartContent.style.display = 'none';
+                emptyCart.style.display = 'block';
+                return;
+            }
+            cartItems.innerHTML = '';
+            let subtotal = 0;
+            const groupedItems = {};
+            cart.forEach(item => {
+                if (!groupedItems[item.name]) {
+                    groupedItems[item.name] = {
+                        name: item.name,
+                        price: parseInt(item.price),
+                        quantity: 1,
+                        image: getProductImage(item.name)
+                    };
+                } else {
+                    groupedItems[item.name].quantity++;
+                }
+            });
+            Object.values(groupedItems).forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                subtotal += itemTotal;
+    const cartItem = document.createElement('div');
+cartItem.className = 'cart-item';
+cartItem.innerHTML = `
+                    <img src="${item.image}" alt="${item.name}" class="cart-item-image">
+                    <div class="cart-item-details">
+<h3 class="cart-item-title">${item.name}</h3>
+                        <p class="cart-item-price">${item.price}₽</p>
+                        <div class="quantity-controls">
+                            <button class="quantity-btn" onclick="updateQuantity('${item.name}', -1)">-</button>
+                            <span class="quantity" id="quantity-${index}">${item.quantity}</span>
+                            <button class="quantity-btn" onclick="updateQuantity('${item.name}', 1)">+</button>
+                        </div>
+                        <button class="remove-btn" onclick="removeItem('${item.name}')">Удалить</button>
+                    </div>
+                `;
+                cartItems.appendChild(cartItem);
+            });
+            
+            updateCartSummary(subtotal);
+     }
+        
+        function getProductImage(productName) {
+            const imageMap = {
+                'Товар 1': 'https://i.pinimg.com/736x/78/2c/66/782c666a73ba00adc1115014b1cdc234.jpg',
+                'Товар 2': 'https://i.pinimg.com/736x/ee/81/d4/ee81d44be8071996c3bfdbd502fbb7ea.jpg',
+                'Товар 3': 'https://i.pinimg.com/736x/5f/c3/b3/5fc3b392253430fecb3fdca9e103c505.jpg',
+                'Товар 4': 'https://i.pinimg.com/736x/40/a9/d8/40a9d8ec2afb89ae3d65f8effc85b0d0.jpg',
+                'Товар 5': 'https://i.pinimg.com/1200x/1d/1a/d5/1d1ad586a00636aaefacfb5d4d72e8b6.jpg',
+                'Товар 6': 'https://i.pinimg.com/736x/99/d8/b1/99d8b127516fbc2458f6059a40f220ac.jpg',
+                'Товар 7': 'https://i.pinimg.com/736x/e3/b1/ed/e3b1ed7839356bf3e2fd8585b33012fc.jpg',
+                'Товар 8': 'https://i.pinimg.com/736x/d5/8c/29/d58c296b9ccdb8ce0f2b025be442decb.jpg',
+            'Товар 9': 'https://i.pinimg.com/736x/77/7d/64/777d649152c7a1f5dbb3228d8535688d.jpg',
+            'Товар 10': 'https://i.pinimg.com/736x/ce/cb/1c/cecb1ce1a608e16c85302b568859cabc.jpg',
+            'Товар 11': 'https://i.pinimg.com/1200x/31/51/4a/31514aed585e486229656601722faf29.jpg'
+            
+            };
+            
+            return imageMap[productName] || 'https://images.unsplash.com/photo-1585155919226-1c6c8980dd5c?ixlib=rb-1.2.1&auto=format&fit=crop&w=500&q=60';
+        }
+        
+        
+function updateCartSummary(subtotal) {
+            const itemsCount = document.getElementById('itemsCount');
+            const subtotalElement = document.getElementById('subtotal');
+            const totalElement = document.getElementById('total');
+            
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            itemsCount.textContent = cart.length;
+            
+            subtotalElement.textContent = subtotal + '₽';
+            
+            const deliveryCost = 500;
+            const total = subtotal + deliveryCost;
+            totalElement.textContent = total + '₽';
+        }
+ function updateQuantity(productName, change) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            
+            if (change > 0) {
+                cart.push({ name: productName, price: getProductPrice(productName) });
+            } else {
+                const index = cart.findIndex(item => item.name === productName);
+                if (index !== -1) {
+                    cart.splice(index, 1);
+                }
+            }
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems();
+        }
+        function getProductPrice(productName) {
+            const priceMap = {
+                'Товар 1': '1500',
+                'Товар 2': '2500',
+                'Товар 3': '3000',
+                'Товар 4': '2200',
+                'Товар 5': '1800',
+                'Товар 6': '3200',
+                'Товар 7': '6300',
+                'Товар 8': '7800',
+                'Товар 9': '30000',
+                'Товар 10': '3500',
+                'Товар 11': '2700',
+            };
+            
+            return priceMap[productName] || '0';
+        }
+function removeItem(productName) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            cart = cart.filter(item => item.name !== productName);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            loadCartItems();
+        }
+        
+        function checkout() {
+            alert('Заказ оформлен! Спасибо за покупку.');
+            localStorage.removeItem('cart');
+            loadCartItems();
+        }
+    </script>
+</body>
+</html>

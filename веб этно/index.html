@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Этно-Магазин - Главная</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+   * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+     }
+      body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+           line-height: 1.6;
+        }
+        .osnovki {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+    a {
+            text-decoration: none;
+            color: inherit;
+        }
+        ul {
+            list-style: none;
+             }
+    /*  капец сложно как но справляюсь мозги не варяяят*/
+    button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+     section {
+            padding: 80px 0;
+        }
+        .section-title {
+            font-size: 2.5rem;
+            color: #f4a261;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+     .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: #f4a261;
+            margin: 15px auto;
+        }
+        .header {
+            background-color: #111;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+        .header-container{
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    .logotipchik {
+font-size: 1.8rem;
+ font-weight: 700;
+color: #f4a261;
+}
+nav ul {
+display: flex;
+gap: 25px;
+}
+nav a {
+font-weight: 500;
+transition: 0.3s;
+padding: 8px 15px;
+border-radius: 20px;
+        }
+nav a:hover, nav a.active {
+color: #f4a261;
+background-color: rgba(244, 162, 97, 0.1); 
+}
+.header-actions {
+display: flex;
+gap: 15px;
+        }
+.btn {
+background-color: #f4a261;
+color: #111;
+padding: 10px 20px;
+border-radius: 25px;
+font-weight: 600;
+transition: 0.3s;
+        }
+.btn:hover {
+background-color: #e07b39;
+transform: translateY(-2px);
+        }
+.btn-outline {
+background-color: transparent;
+border: 2px solid #f4a261;
+color: #f4a261;
+        }
+.btn-outline:hover {
+background-color: #f4a261;
+color: #111;
+        }
+    .text {
+background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), 
+url('https://i.pinimg.com/736x/2d/28/33/2d2833917486607876eb38de61aa5e13.jpg') center/cover no-repeat;
+text-align: center;
+border-bottom-left-radius: 50px;
+border-bottom-right-radius: 50px;
+        }
+.text h2 {
+font-size: 3.5rem;
+color: #f4a261;
+margin-bottom: 20px;
+        }
+.text p {
+font-size: 1.3rem;
+max-width: 700px;
+margin: 0 auto 40px;
+        }
+.products-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+gap: 30px;
+        }
+.product-card {
+border-radius: 20px;
+padding: 20px;
+background-color: #1e1e1e;
+
+text-align: center;
+transition: transform 0.3s, box-shadow 0.3s;   
+        }
+    .product-card:hover {
+transform: translateY(-10px);
+box-shadow: 0 10px 25px rgba(244, 162, 97, 0.5);
+        }
+.product-image {
+width: 100%;
+height: 400px;
+object-fit: cover;
+border-radius: 15px;
+margin-bottom: 15px;
+        }
+.product-card h3 {
+color: #f4a261;
+margin-bottom: 10px;
+font-size: 1.3rem;
+        }
+        .product-card p {
+font-size: 0.95rem;
+color: #ccc;
+margin-bottom: 10px;
+        }
+.product-price {
+font-weight: 600;
+font-size: 1.2rem;
+color: #f4a261;
+margin: 15px 0;
+        }
+      .fynksii {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+gap: 30px;
+margin-top: 50px;
+        }
+        .fynksii-card {
+background-color: #1e1e1e;
+border-radius: 20px;
+padding: 30px;
+text-align: center;
+transition: transform 0.3s;
+        }
+.fynksii-card:hover {
+            transform: translateY(-5px);
+        }
+.fynksii-icon {
+font-size: 3rem;
+color: #f4a261;
+margin-bottom: 20px;
+        }
+        .fynksii-card h3 {
+color: #f4a261;
+margin-bottom: 14px;
+        }
+        .podval {
+background-color: #111;
+padding: 50px 0 20px;
+color: #ccc;
+        }
+        .footer-content{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:30px;
+margin-bottom:40px;
+}
+
+.podval{
+width: 220px;
+}
+
+.podval{
+flex:1;
+min-width:200px;
+}
+.podval h3 {
+color: #f4a261;
+margin-bottom: 20px;
+        }
+.podval ul li {
+            margin-bottom: 10px;
+        }
+.podval ul li a:hover {
+color: #f4a261;
+        }
+    .ssylki {
+display: flex;
+gap: 15px;
+margin-top: 20px;
+        }
+        .ssylki a {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+width: 60px;
+height: 60px;
+background-color: #1e1e1e;
+border-radius: 50%;
+            transition: 0.3s;
+        }
+.ssylki a:hover {
+background-color: #f4a261;
+transform: translateY(-3px);
+        }
+.prava{
+width:100%;
+text-align:center;
+margin-top:30px;
+padding-top:20px;
+border-top:1px solid #333;
+}
+        @media (max-width: 768px) {
+.header-container {
+flex-direction: column;
+                gap: 20px;
+            } 
+nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }  
+.text h2 {
+                font-size: 2.5rem;
+            }   
+.text p {
+                font-size: 1.1rem;
+            } 
+.section-title {
+                font-size: 2rem;
+            }
+        }
+
+
+
+.map-btn{
+display:inline-block;
+padding:6px 12px;
+font-size:14px;
+border-radius:15px;
+background:#f4a261;
+color:#111;
+margin-top:5px;
+}
+
+.map-btn:hover{
+background:#e07b39;
+}
+
+
+
+
+
+    </style>
+</head>
+<body>
+ <header>
+ <div class="osnovki">
+ <a href="index.html" class="logotipchik">Этно-Магазин</a>
+ <nav>
+<ul>
+ <li><a href="index.html" class="active">Главная</a></li>
+ <li><a href="products.html">Товары</a></li>
+ <li><a href="cart.html">Корзина</a></li>
+<li><a href="booking.html">Бронирование</a></li>
+<li><a href="delivery.html">Доставка</a></li>
+ <li><a href="reviews.html">Отзывы</a></li>
+  </ul>
+ </nav>
+  </div>
+ </header>
+<main>
+ <section class="text">
+ <div class="osnovki">
+ <h2>Добро пожаловать в наш Этно-магазин!</h2>
+ <p>Современные изделия ручной работы со всего мира.</p>
+<button class="btn" onclick="window.location.href='products.html'">Смотреть товары</button>
+ </div>
+ </section>
+          <section>
+   <div class="osnovki">
+    <h2 class="razdel">Популярные товары сейчас</h2>
+ <div class="products-grid">
+   <div class="product-card">
+ <img src="https://i.pinimg.com/1200x/0f/fd/c5/0ffdc58b1a0b195804c897fb6ea565db.jpg" alt="Товар 1" class="product-image">
+ <h3>Товар 1</h3>
+ <p>Красивое традиционная рубашка.</p>
+ <div class="product-price">15000₽</div>
+  <button class="btn" onclick="addToCart('Товар 1', 15000)">Добавить в корзину</button>
+   </div>
+   <div class="product-card">
+    <img src="https://i.pinimg.com/1200x/fc/48/74/fc48740855782a4b7ff0e9e3dce1de8b.jpg" alt="Товар 2" class="product-image">
+     <h3>Товар 2</h3>
+     <p>бомбер в этно стиле.</p>
+     <div class="product-price">27000₽</div>
+     <button class="btn" onclick="addToCart('Товар 2', 27000)">Добавить в корзину</button>
+</div>
+ <!-- крч тут надо доработать и добавть описание товаров-->
+  <div class="product-card">
+  <img src="https://i.pinimg.com/736x/f7/90/3e/f7903e264fa5735bdd22068f94262b8a.jpg" alt="Товар 3" class="product-image">
+     <h3>Товар 3</h3>
+     <p>Платье с узорчатыми орнаментами</p>
+     <div class="product-price">30000₽</div>
+     <button class="btn" onclick="addToCart('Товар 3', 30000)">Добавить в корзину</button>
+ </div>
+     </div>
+                   
+ <div class="fynksii">
+<div class="fynksii-card">
+ <div class="fynksii-icon"></div>
+ <h3>Быстрая доставка</h3>
+ <p>Доставляем заказы по всему Миру в краткие сроки</p>
+     </div>
+                    
+ <div class="fynksii-card">
+   <div class="fynksii-icon"></div>
+  <h3>Гарантия качества</h3>
+  <p>Все товары проходят  проверку перед отправкой</p>
+     </div>
+                    
+ <div class="fynksii-card">
+ <div class="fynksii-icon"></div>
+  <h3>Уникальность</h3>
+<p>Каждая деталь создается вручную мастерами</p>
+ </div>
+                    
+ <div class="fynksii-card">
+  <div class="fynksii-icon"></div>
+ <h3>Легкий возврат</h3>
+ <p>Возврат товара в течение 2х дней </p>
+  </div>
+    </div>
+ </div>
+ </section>
+    </main>
+  
+
+ <footer>
+<div class="osnovki">
+
+<div class="footer-content">
+
+<div class="podval">
+
+<h3>Этно-Магазин</h3>
+<p>Уникальные изделия ручной работы со всего мира. Мы предлагаем аутентичные товары, созданные мастерами с любовью к традициям.</p>
+
+</div>
+<div class="podval">
+<h3>Категории</h3>
+<ul>
+<li><a href="#">Одежда</a></li>
+<li><a href="#">Аксессуары</a></li>
+<li><a href="#">Украшения</a></li>
+<li><a href="#">Декор</a></li>
+</ul>
+</div>
+<div class="podval">
+<h3>Помощь</h3>
+<ul>
+<li><a href="delivery.html">Доставка</a></li>
+<li><a href="#">Оплата</a></li>
+<li><a href="reviews.html">Отзывы</a></li>
+</div>
+  <div class="podval">
+<h3>Контакты</h3>
+<ul>
+<li>Телефон: (501) 358-123</li>
+<li>
+<a href="https://www.instagram.com/peri_etno.kg?igsh=MWJ6amF5YzhudTJucw==" target="_blank">
+Instagram: @peri_etno.kg
+</a>
+ <li>
+
+<li>
+Адрес: г. Бишкек, ул. Ахунбаева 109
+<br><br>
+<a href="https://maps.google.com/?q=Ахунбаева+109,+Бишкек"
+target="_blank"
+class="map-btn">
+📍 Карта
+</a>
+
+</li>
+</ul>
+</div>
+
+</div>
+
+<div class="prava">
+<p>&copy; 2026 Этно-Магазин. Все права защищены.</p>
+</div>
+</div>
+ </footer>

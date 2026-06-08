@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Бронирование - Этно-Магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<!-- о маааай гааадададададдадада Чимин-->
+  <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+
+        .osnovki {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+ a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .razdel {
+            padding: 80px 0;
+        }
+
+        .razdel {
+            font-size: 2.5rem;
+            color: #f4a261;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .razdel::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: #f4a261;
+            margin: 15px auto;
+        }
+    header {
+            background-color: #111;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logotipchik {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f4a261;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+ nav a:hover, nav a.active {
+            color: #f4a261;
+            background-color: rgba(244, 162, 97, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            background-color: #f4a261;
+            color: #111;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e07b39;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #f4a261;
+            color: #f4a261;
+        }
+
+        .btn-outline:hover {
+            background-color: #f4a261;
+            color: #111;
+        }
+
+        .booking-form {
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+.forma {
+margin-bottom: 25px;
+        }
+
+        .forma label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f4a261;
+            font-weight: 500;
+        }
+
+        .forma input,
+        .forma select,
+        .forma textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background-color: #111;
+            color: #fff;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .forma input:focus,
+        .forma select:focus,
+        .forma textarea:focus {
+            border-color: #f4a261;
+            outline: none;
+        }
+
+        .form-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .form-row .forma {
+            flex: 1;
+        }
+.podval {
+            background-color: #111;
+            padding: 50px 0 20px;
+            color: #ccc;
+        }
+
+        .podval-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .podval h3 {
+            color: #f4a261;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .podval ul li {
+            margin-bottom: 10px;
+        }
+
+        .podval ul li a:hover {
+            color: #f4a261;
+        }
+ .ssylki {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .ssylki a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #1e1e1e;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .ssylki a:hover {
+            background-color: #f4a261;
+            transform: translateY(-3px);
+        }
+
+        .prava {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+     @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .booking-form {
+                padding: 25px;
+            }
+        }
+
+
+.map-btn{
+display:inline-block;
+padding:6px 12px;
+font-size:14px;
+border-radius:15px;
+background:#f4a261;
+color:#111;
+margin-top:5px;
+}
+
+.map-btn:hover{
+background:#e07b39;
+}
+
+
+    </style>
+</head>
+<body>
+ <header>
+ <div class="osnovki">
+<a href="index.html" class="logotipchik">Этно-Магазин</a>
+<nav>
+  <ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="products.html">Товары</a></li>
+<li><a href="cart.html">Корзина</a></li>
+<li><a href="booking.html" class="active">Бронирование</a></li>
+<li><a href="delivery.html">Доставка</a></li>
+<li><a href="reviews.html">Отзывы</a></li>
+    </ul>
+</nav>
+  </div>
+    </header>
+    <main>
+<section>
+<div class="osnovki">
+<h2 class="razdel">Бронирование товаров</h2>
+<div class="booking-form">
+<form id="bookingForm">
+<div class="form-row">
+     <div class="forma">
+    <label for="name">Ваше имя</label>
+<input type="text" id="name" required>
+</div>
+<div class="forma">
+<label for="phone">Телефон</label>
+<input type="tel" id="phone" required>
+</div>
+  </div>
+                        
+<div class="form-row">
+<div class="forma">
+<label for="email">Email</label>
+<input type="email" id="email" required>
+</div>
+<div class="forma">
+<label for="product">Товар для бронирования</label>
+<select id="product" required>
+<option value="">Выберите товар</option>
+<option value="product1">Товар 1</option>
+<option value="product2">Товар 2</option>
+<option value="product3">Товар 3</option>
+<option value="product4">Товар 4</option>
+<option value="product5">Товар 5</option>
+<option value="product6">Товар 6</option>
+<option value="product7">Товар 7</option>
+<option value="product8">Товар 8</option>
+<option value="product9">Товар 9</option>
+<option value="product10">Товар 10</option>
+<option value="product11">Товар 11</option>
+  </select>
+  </div>
+    </div>
+<div class="forma">
+       <label for="date">Дата бронирования</label>
+           <input type="date" id="date" required>
+   </div>
+                        
+   <div class="forma">
+      <label for="message">Дополнительная информация</label>
+     <textarea id="message" rows="5"></textarea>
+ </div>
+                        
+  <button type="submit" class="btn" style="width: 100%;">Забронировать</button>
+  </form>
+  </div>
+   </div>
+        </section>
+    </main>
+
+ <footer>
+<div class="podval">
+<div class="podval-content">
+<div class="podval">
+<h3>Этно-Магазин</h3>
+<p>Уникальные изделия ручной работы со всего мира. Мы предлагаем аутентичные товары, созданные мастерами с любовью к традициям.</p>
+
+</div>
+<div class="podval">
+<h3>Категории</h3>
+<ul>
+     <li><a href="#">Одежда</a></li>
+     <li><a href="#">Аксессуары</a></li>
+     <li><a href="#">Украшения</a></li>
+     <li><a href="#">Декор</a></li>
+     <li><a href="#">Сувениры</a></li>
+                    </ul>
+                </div>
+                <div class="podval">
+                    <h3>Помощь</h3>
+                    <ul>
+   <li><a href="delivery.html">Доставка</a></li>
+   <li><a href="#">Оплата</a></li>
+  <li><a href="reviews.html">Отзывы</a></li>
+ </ul>
+ </div>
+                <div class="podval">
+                    <h3>Контакты</h3>
+                    <ul>
+                        <li>Телефон: (501) 358-123</li>
+                        <li>
+<a href="https://www.instagram.com/peri_etno.kg?igsh=MWJ6amF5YzhudTJucw==" target="_blank">
+Instagram: @peri_etno.kg
+</a>
+</li>
+                       <li>
+
+Адрес: г. Бишкек, ул. Ахунбаева 109
+<br><br>
+<a href="https://maps.google.com/?q=Ахунбаева+109,+Бишкек"
+target="_blank"
+class="map-btn">
+📍 Карта
+</a>
+</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="prava">
+                <p>&copy; 2026 Этно-Магазин. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+  <script>
+        document.getElementById('bookingForm').addEventListener('submit', function(e) {
+e.preventDefault();
+alert('Ваша заявка на бронирование принята! Мы свяжемся с вами в ближайшее время.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>

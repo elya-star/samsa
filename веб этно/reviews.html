@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Отзывы - Этно-Магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+  osnovki {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #f4a261;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: #f4a261;
+            margin: 15px auto;
+        }
+
+        header {
+            background-color: #111;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logotipchik {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f4a261;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #f4a261;
+            background-color: rgba(244, 162, 97, 0.1);
+        }
+     .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            background-color: #f4a261;
+            color: #111;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e07b39;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #f4a261;
+            color: #f4a261;
+        }
+
+        .btn-outline:hover {
+            background-color: #f4a261;
+            color: #111;
+        }
+
+        .reviews-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .add-review {
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 30px;
+        }
+
+        .add-review h3 {
+            color: #f4a261;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .forma {
+            margin-bottom: 20px;
+        }
+
+        .forma label {
+            display: block;
+            margin-bottom: 8px;
+            color: #f4a261;
+        }
+ .forma input,
+        .forma textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border-radius: 10px;
+            border: 2px solid #333;
+            background-color: #111;
+            color: #fff;
+            font-family: inherit;
+            transition: 0.3s;
+        }
+
+        .forma input:focus,
+        .forma textarea:focus {
+            border-color: #f4a261;
+            outline: none;
+        }
+
+        .rating {
+            display: flex;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+
+        .star {
+            font-size: 1.5rem;
+            color: #333;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .star.active, .star:hover {
+            color: #f4a261;
+        }
+ .reviews-list {
+            max-height: 600px;
+            overflow-y: auto;
+            padding-right: 10px;
+        }
+
+        .review-item {
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .review-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        .review-author {
+            font-weight: 600;
+            color: #f4a261;
+        }
+
+        .review-date {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        .review-rating {
+            color: #f4a261;
+            margin-bottom: 10px;
+        }
+
+        .review-text {
+            color: #ccc;
+        }
+    .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .stat-item {
+            text-align: center;
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 25px;
+            flex: 1;
+            min-width: 150px;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            color: #f4a261;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+
+        .stat-label {
+            color: #ccc;
+        }
+ .osnovki {
+        background-color: #111;
+            padding: 50px 0 20px;
+            color: #ccc;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .podval h3 {
+            color: #f4a261;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .podval ul li {
+            margin-bottom: 10px;
+        }
+
+        .podval ul li a:hover {
+            color: #f4a261;
+        }
+     .ssylki {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .ssylki a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #1e1e1e;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .ssylki a:hover {
+            background-color: #f4a261;
+            transform: translateY(-3px);
+        }
+
+        .prava {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+ @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .reviews-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .stats {
+                flex-direction: column;
+            }
+        }
+
+
+.map-btn{
+display:inline-block;
+padding:6px 12px;
+font-size:14px;
+border-radius:15px;
+background:#f4a261;
+color:#111;
+margin-top:5px;
+}
+
+.map-btn:hover{
+background:#e07b39;
+}
+
+
+    </style>
+</head>
+<body>
+<header>
+<div class="osnovki">
+<a href="index.html" class="logotipchik">Этно-Магазин</a>
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="products.html">Товары</a></li>
+<li><a href="cart.html">Корзина</a></li>
+<li><a href="booking.html">Бронирование</a></li>
+<li><a href="delivery.html">Доставка</a></li>
+<li><a href="reviews.html" class="active">Отзывы</a></li>
+</ul>
+</nav>      
+        </div>
+ </header>
+
+ <main>
+<section>
+<div class="osnovki">
+<h2 class="section-title">Отзывы наших клиентов</h2>
+                
+<div class="stats">
+<div class="stat-item">
+<div class="stat-value" id="averageRating">0.0</div>
+<div class="stat-label">Средняя оценка</div>
+</div>
+<div class="stat-item">
+<div class="stat-value" id="reviewCount">0</div>
+<div class="stat-label">Всего отзывов</div>
+</div>
+<div class="stat-item">
+<div class="stat-value" id="recommendPercent">0%</div>
+<div class="stat-label">Рекомендуют</div>
+</div>
+</div>
+                
+<div class="reviews-container">
+    <div class="add-review">
+<h3>Оставить отзыв</h3>
+<form id="reviewForm">
+  <div class="forma">
+<label for="name">Ваше имя</label>
+<input type="text" id="name" required>
+</div>
+                            
+<div class="forma">
+<label>Оценка</label>
+<div class="rating">
+<span class="star" data-rating="1">★</span>
+<span class="star" data-rating="2">★</span>
+<span class="star" data-rating="3">★</span>
+<span class="star" data-rating="4">★</span>
+<span class="star" data-rating="5">★</span>
+</div>
+<input type="hidden" id="rating" required>
+</div>
+
+<div class="forma">
+<label for="review">Ваш отзыв</label>
+<textarea id="review" rows="5" required></textarea>
+</div>
+
+<button type="submit" class="btn" style="width: 100%;">Отправить отзыв</button>
+</form>
+   </div>
+<div class="reviews-list">
+<div class="review-item">
+<div class="review-header">
+<div class="review-author">Кадырова Эльвира</div>
+<div class="review-date">15.03.2023</div>
+</div>
+<div class="review-rating">★★★★★</div>
+<div class="review-text">
+Заказывала этническое платье, качество просто класс! Ткань приятная к телу, доставка быстрая,обязательно буду заказывать еще
+</div>
+     </div>
+                        
+<div class="review-item">
+<div class="review-header">
+<div class="review-author">Жапаркулова Мариям</div>
+<div class="review-date">02.02.2023</div>
+</div>
+<div class="review-rating">★★★★☆</div>
+<div class="review-text">
+Подарила подруге  украшение из вашего магазина. Она была очеь рада качество супер. Единственное вот доставка заняла чуть больше времени
+</div>
+</div>
+                        
+<div class="review-item">
+<div class="review-header">
+<div class="review-author">Анаркулова Сезим</div>
+<div class="review-date">20.01.2023</div>
+</div>
+<div class="review-rating">★★★★★</div>
+<div class="review-text">
+Приобрела несколько одежды от этого магазина. Меня приятно удивили цены и качество буду заказывать еще
+</div>
+</div>
+
+<div class="review-item">
+<div class="review-header">
+<div class="review-author">Нурдинов Марат</div>
+<div class="review-date">05.01.2023</div>
+</div>
+<div class="review-rating">★★★★★</div>
+<div class="review-text">
+Заказывал этнические аксессуары в подарок. Все пришло в идеальном состоянии,Получатель остался очень доволен! Рекомендую этот магазин.
+</div>
+</div>
+</div>
+    </div>
+  </div>
+ </section>
+    </main>
+<footer>
+        <div class="osnovki">
+<div class="footer-content">
+<div class="podval">
+<h3>Этно-Магазин</h3>
+<p>Уникальные изделия ручной работы со всего мира. Мы предлагаем аутентичные товары, созданные мастерами с любовью к традициям.</p>
+
+</div>
+<div class="podval">
+<h3>Категории</h3>
+<ul>
+<li><a href="#">Одежда</a></li>
+<li><a href="#">Аксессуары</a></li>
+<li><a href="#">Украшения</a></li>
+<li><a href="#">Декор</a></li>
+<li><a href="#">Сувениры</a></li>
+</ul>
+   </div>
+<div class="podval">
+<h3>Помощь</h3>
+<ul>
+<li><a href="delivery.html">Доставка</a></li>
+<li><a href="#">Оплата</a></li>
+<li><a href="reviews.html">Отзывы</a></li>
+                    </ul>
+                </div>
+         <div class="podval">
+<h3>Контакты</h3>
+<ul>
+<li>Телефон: (501) 358-123</li>
+<li>
+<a href="https://www.instagram.com/peri_etno.kg?igsh=MWJ6amF5YzhudTJucw==" target="_blank">
+Instagram: @peri_etno.kg
+</a>
+</li>
+<li>
+
+Адрес: г. Бишкек, ул. Ахунбаева 109
+<br><br>
+<a href="https://maps.google.com/?q=Ахунбаева+109,+Бишкек"
+target="_blank"
+class="map-btn">
+📍 Карта
+
+</a>
+
+</li>
+</ul>
+                </div>
+            </div>
+            <div class="prava">
+<p>&copy; 2026 Этно-Магазин. Все права защищены.</p>
+</div>
+        </div>
+    </footer>
+  <script>
+let selectedRating = 0;
+
+const reviewList =
+document.querySelector('.reviews-list');
+
+const reviewCount =
+document.getElementById('reviewCount');
+
+document.querySelectorAll('.star').forEach(star => {
+
+    star.addEventListener('click', function () {
+
+        selectedRating =
+        Number(this.dataset.rating);
+
+        document.getElementById('rating').value =
+        selectedRating;
+
+        document.querySelectorAll('.star')
+        .forEach(s => {
+
+            if (
+                Number(s.dataset.rating)
+                <= selectedRating
+            ) {
+
+                s.classList.add('active');
+
+            } else {
+
+                s.classList.remove('active');
+
+            }
+
+        });
+
+    });
+
+});
+
+function updateStats() {
+
+    const savedReviews =
+    JSON.parse(
+        localStorage.getItem('reviews')
+    ) || [];
+
+    const totalReviews =
+    document.querySelectorAll(
+        '.review-item'
+    ).length;
+
+    reviewCount.textContent =
+    totalReviews;
+
+    if (savedReviews.length === 0) {
+
+        document.getElementById(
+            'averageRating'
+        ).textContent = "0.0";
+
+        document.getElementById(
+            'recommendPercent'
+        ).textContent = "0%";
+
+        return;
+
+    }
+
+    let totalRating = 0;
+
+    let recommended = 0;
+
+    savedReviews.forEach(review => {
+
+        totalRating += review.rating;
+
+        if (review.rating >= 4) {
+
+            recommended++;
+
+        }
+
+    });
+
+    const average =
+    (
+        totalRating /
+        savedReviews.length
+    ).toFixed(1);
+
+    const percent =
+    Math.round(
+        (
+            recommended /
+            savedReviews.length
+        ) * 100
+    );
+
+    document.getElementById(
+        'averageRating'
+    ).textContent = average;
+
+    document.getElementById(
+        'recommendPercent'
+    ).textContent =
+    percent + "%";
+
+}
+
+function createReview(review) {
+
+    const reviewItem =
+    document.createElement('div');
+
+    reviewItem.classList.add(
+        'review-item'
+    );
+
+    reviewItem.innerHTML = `
+
+    <div class="review-header">
+
+        <div class="review-author">
+        ${review.name}
+        </div>
+
+        <div class="review-date">
+        ${review.date}
+        </div>
+
+    </div>
+
+    <div class="review-rating">
+
+        ${'★'.repeat(review.rating)}
+        ${'☆'.repeat(5-review.rating)}
+
+    </div>
+
+    <div class="review-text">
+
+        ${review.text}
+
+    </div>
+
+    `;
+
+    reviewList.prepend(
+        reviewItem
+    );
+
+    updateStats();
+
+}
+
+function saveReview(review) {
+
+    let reviews =
+    JSON.parse(
+        localStorage.getItem('reviews')
+    ) || [];
+
+    reviews.push(review);
+
+    localStorage.setItem(
+
+        'reviews',
+
+        JSON.stringify(
+            reviews
+        )
+
+    );
+
+}
+
+function loadReviews() {
+
+    const reviews =
+    JSON.parse(
+        localStorage.getItem('reviews')
+    ) || [];
+
+    reviews.reverse()
+    .forEach(review => {
+
+        createReview(
+            review
+        );
+
+    });
+
+    updateStats();
+
+}
+
+document
+.getElementById(
+'reviewForm'
+)
+
+.addEventListener(
+'submit',
+
+function(e){
+
+    e.preventDefault();
+
+    const name =
+    document.getElementById(
+        'name'
+    ).value.trim();
+
+    const text =
+    document.getElementById(
+        'review'
+    ).value.trim();
+
+    const rating =
+    Number(
+        document.getElementById(
+            'rating'
+        ).value
+    );
+
+    if(
+
+        !name ||
+        !text ||
+        !rating
+
+    ){
+
+        alert(
+            'Заполните все поля'
+        );
+
+        return;
+
+    }
+
+    const review = {
+
+        name:name,
+
+        text:text,
+
+        rating:rating,
+
+        date:new Date()
+        .toLocaleDateString(
+            'ru-RU'
+        )
+
+    };
+
+    createReview(
+        review
+    );
+
+    saveReview(
+        review
+    );
+
+    this.reset();
+
+    document
+    .getElementById(
+        'rating'
+    ).value = "";
+
+    selectedRating = 0;
+
+    document
+    .querySelectorAll(
+        '.star'
+    )
+
+    .forEach(star => {
+
+        star.classList.remove(
+            'active'
+        );
+
+    });
+
+    alert(
+        'Спасибо за отзыв!'
+    );
+
+});
+
+loadReviews();
+</script>

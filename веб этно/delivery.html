@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Доставка - Этно-Магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+  * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+     }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #1a1a1a;
+            color: #fff;
+            line-height: 1.6;
+        }
+.osnovki {
+width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 15px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        button {
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: #f4a261;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background-color: #f4a261;
+            margin: 15px auto;
+        }
+ header {
+            background-color: #111;
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logotipchik {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #f4a261;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            font-weight: 500;
+            transition: 0.3s;
+            padding: 8px 15px;
+            border-radius: 20px;
+        }
+
+        nav a:hover, nav a.active {
+            color: #f4a261;
+            background-color: rgba(244, 162, 97, 0.1);
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+        }
+     .btn {
+            background-color: #f4a261;
+            color: #111;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #e07b39;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #f4a261;
+            color: #f4a261;
+        }
+
+        .btn-outline:hover {
+            background-color: #f4a261;
+            color: #111;
+        }
+
+        .delivery-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 50px;
+        }
+.info-card {
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .info-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(244, 162, 97, 0.3);
+        }
+
+        .info-card i {
+            font-size: 3rem;
+            color: #f4a261;
+            margin-bottom: 20px;
+        }
+
+        .info-card h3 {
+            color: #f4a261;
+            margin-bottom: 15px;
+        }
+
+        .faq-section {
+            background-color: #1e1e1e;
+            border-radius: 20px;
+            padding: 40px;
+        }
+
+        .faq-item {
+            margin-bottom: 25px;
+            border-bottom: 1px solid #333;
+            padding-bottom: 20px;
+        }
+
+        .faq-question {
+            color: #f4a261;
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+  .faq-answer {
+            color: #ccc;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease;
+        }
+
+        .faq-answer.active {
+            max-height: 500px;
+        }
+
+      footer {
+background-color: #111;
+padding: 50px 0 20px;
+color: #ccc;
+}
+        
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .podval h3 {
+            color: #f4a261;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .podval ul li {
+            margin-bottom: 10px;
+        }
+
+        .podval ul li a:hover {
+            color: #f4a261;
+        }
+     .ssylki {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .ssylki a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: #1e1e1e;
+            border-radius: 50%;
+            transition: 0.3s;
+        }
+
+        .ssylki a:hover {
+            background-color: #f4a261;
+            transform: translateY(-3px);
+        }
+
+        .prava {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #333;
+        }
+
+        @media (max-width: 768px) {
+    .header-container {
+        flex-direction: column;
+        gap: 20px;
+    }
+            
+    nav ul {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+            
+    .section-title {
+        font-size: 2rem;
+    }
+            
+    .faq-section {
+        padding: 25px;
+    }
+}
+
+.payment-qr{
+width:150px;
+display:block;
+margin:15px auto;
+border-radius:10px;
+background:rgb(254, 254, 254);
+padding:8px;
+}
+
+.map-btn{
+display:inline-block;
+padding:6px 12px;
+font-size:14px;
+border-radius:15px;
+background:#f4a261;
+color:#111;
+margin-top:5px;
+}
+
+.map-btn:hover{
+background:#e07b39;
+}
+
+.pay-btn{
+background:#f4a261;
+border:none;
+padding:10px 20px;
+border-radius:20px;
+cursor:pointer;
+margin:10px 0;
+font-weight:600;
+}
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+z-index:9999;
+}
+
+.modal-content{
+background:#1e1e1e;
+width:300px;
+padding:25px;
+border-radius:15px;
+text-align:center;
+position:absolute;
+top:50%;
+left:50%;
+transform:translate(-50%,-50%);
+}
+
+.close-btn{
+font-size:30px;
+cursor:pointer;
+float:right;
+}
+
+
+.delivery-info{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:30px;
+}
+
+.faq-section{
+width:100%;
+}
+
+
+</style>
+</head>
+<body>
+<header> 
+<div class="osnovki">
+<a href="index.html" class="logotipchik">Этно-Магазин</a>
+<nav>
+<ul>
+<li><a href="index.html">Главная</a></li>
+<li><a href="products.html">Товары</a></li>
+<li><a href="cart.html">Корзина</a></li>
+<li><a href="booking.html">Бронирование</a></li>
+<li><a href="delivery.html" class="active">Доставка</a></li>
+<li><a href="reviews.html">Отзывы</a></li>
+</ul>
+  </nav>
+            
+  </div>
+ </header>
+
+ <main>
+ <section>
+     <div class="osnovki">
+       <h2 class="section-title">Доставка и оплата</h2>
+              
+ <div class="delivery-info">
+      <div class="info-card">
+<i>🚚</i>
+<h3>Способы доставки</h3>
+<p>Курьерская доставка по городу - 500с</p>
+<p>Самовывоз из нашего магазина - бесплатно</p>
+<p>Доставка по Кыргызстану - от 1000с</p>
+         </div>
+                    
+ <div class="info-card">
+<i>⏱</i>
+<h3>Сроки доставки</h3>
+<p>По городу - 1-2 дня</p>
+<p>Самовывоз - в день заказа</p>
+<p>По Кыргызстану - 3-5 дней</p>
+         </div>
+                    
+    <div class="info-card">
+<i>💳</i>
+<h3>Способы оплаты</h3>
+<p>Наличными при получении</p>
+<p>Оплата по QR-коду</p>
+<button class="pay-btn" onclick="openQR()">
+Оплатить
+</button>
+<p>Переводом на карту</p>
+</div>
+<div id="qrModal" class="modal">
+<div class="modal-content">
+<span class="close-btn"
+onclick="closeQR()">
+×
+</span>
+<h3>Оплата по QR</h3>
+<img src="qr.jpeg"
+class="payment-qr"
+alt="QR">
+<p>Отсканируйте QR-код</p>
+</div>
+</div>
+ <div class="faq-section">
+                    <h3 style="text-align: center; color: #f4a261; margin-bottom: 30px;">Часто задаваемые вопросы</h3>
+                    
+    <div class="faq-item">
+  <div class="faq-question" onclick="toggleAnswer(this)">
+                            Как отследить заказ?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            После отправки заказа мы вышлем вам трек-номер для отслеживания.
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleAnswer(this)">
+                            Можно ли изменить адрес доставки?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Да, вы можете изменить адрес доставки до момента отправки заказа. Свяжитесь с нами по телефону .
+                        </div>
+                    </div>
+                    
+                    <div class="faq-item">
+                        <div class="faq-question" onclick="toggleAnswer(this)">
+                            Что делать, если товар не подошел?
+                            <span>+</span>
+                        </div>
+                        <div class="faq-answer">
+                            Вы можете вернуть товар в течение 14 дней с момента получения. Товар должен сохранить первоначальный вид и ярлыки.
+                        </div>
+                    </div>
+                    
+         <div class="faq-item">
+                        <div class="faq-question" onclick="toggleAnswer(this)">
+                            Есть ли доставка в другие страны?
+                            <span>+</span>
+                        </div>
+            <div class="faq-answer">
+                            Да, мы осуществляем доставку в  некоторые страны Европы. Стоимость и сроки уточняйте у менеджера.
+      </div>
+  </div>
+</div>
+ </div>
+</section>
+ </main>
+<footer>
+ <div class="osnovki">
+   <div class="footer-content">
+ <div class="podval">
+    <h3>Этно-Магазин</h3>
+  <p>Уникальные изделия ручной работы со всего мира. Мы предлагаем аутентичные товары, созданные мастерами с любовью к традициям.</p>
+   
+ </div>
+ <div class="podval">
+       <h3>Категории</h3>
+ <ul>
+                        <li><a href="#">Одежда</a></li>
+                        <li><a href="#">Аксессуары</a></li>
+                        <li><a href="#">Украшения</a></li>
+                        <li><a href="#">Декор</a></li>
+                        <li><a href="#">Сувениры</a></li>
+                    </ul>
+     </div>
+<div class="podval">
+          <h3>Помощь</h3>
+<ul>
+                        <li><a href="delivery.html">Доставка</a></li>
+                        <li><a href="#">Оплата</a></li>
+                        <li><a href="reviews.html">Отзывы</a></li>
+                    </ul>
+ </div>
+ <div class="podval">
+    <h3>Контакты</h3>
+  <ul>
+        <li>Телефон: (501) 358-123</li>
+      <li>
+<a href="https://www.instagram.com/peri_etno.kg?igsh=MWJ6amF5YzhudTJucw==" target="_blank">
+Instagram: @peri_etno.kg
+</a>
+</li>
+     <li>
+Адрес: г. Бишкек, ул. Ахунбаева 109
+<br><br>
+<a href="https://maps.google.com/?q=Ахунбаева+109,+Бишкек"
+target="_blank"
+class="map-btn">
+📍 Карта
+</a>
+</li>
+  </ul>
+     </div>
+  </div>
+ <div class="prava">
+    <p>&copy; 2026 Этно-Магазин. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+<script>
+function openQR(){
+document.getElementById(
+'qrModal'
+).style.display='block';
+}
+
+function closeQR(){
+document.getElementById(
+'qrModal'
+).style.display='none';
+}
+
+function toggleAnswer(element) {
+const answer =
+element.nextElementSibling;
+
+const isActive =
+answer.classList.contains(
+'active'
+);
+
+document
+.querySelectorAll(
+'.faq-answer'
+)
+
+.forEach(item => {
+
+item.classList.remove(
+'active'
+);
+
+});
+
+if(!isActive){
+
+answer.classList.add(
+'active'
+);
+
+}
+}
+</script>
+</body>
+</html>

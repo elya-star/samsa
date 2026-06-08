@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Товары - Этно-Магазин</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+         * {
+ margin: 0;
+ padding: 0;
+ box-sizing: border-box;
+   }
+  body {
+ font-family: 'Poppins', sans-serif;
+ background-color: #1a1a1a;
+  color: #fff;
+  line-height: 1.6;
+        }
+.osnovki {
+    width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+ padding: 0 15px;
+  }
+ a {
+  text-decoration: none;
+  color: inherit;
+ }
+ ul {
+ list-style: none;
+        }
+  button {
+ cursor: pointer;
+ border: none;
+font-family: inherit;
+        }
+.razdel
+         { 
+  padding: 80px 0;
+        }
+ .razdel {
+ font-size: 2.5rem;
+ color: #f4a261;
+ text-align: center;
+ margin-bottom: 50px;
+ position: relative;
+        }
+.razdel::after {
+  content: '';
+ display: block;
+
+ width: 100px;
+ height: 3px;
+  background-color: #f4a261;
+ margin: 15px auto;
+        }
+    header {
+ background-color: #111;
+ padding: 20px 0;
+ position: sticky;
+ top: 0;
+  z-index: 1000;
+   box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+        }
+ .header-container {
+ display: flex;
+ justify-content: space-between;
+ align-items: center;
+        }
+        .logotipchik {
+ font-size: 1.8rem;
+ font-weight: 700;
+ color: #f4a261;
+        }
+ nav ul {
+ display: flex;
+  gap: 25px;
+        }
+nav a {
+ font-weight: 500;
+ transition: 0.3s;
+  padding: 8px 15px;
+  border-radius: 20px;
+        }
+ nav a:hover, nav a.active {
+ color: #f4a261;
+  background-color: rgba(244, 162, 97, 0.1);
+        }
+ .header-actions {
+display: flex;
+  gap: 15px;
+        }
+.btn {
+ background-color: #f4a261;
+ color: #111;
+ padding: 10px 20px;
+ border-radius: 25px;
+ font-weight: 600;
+ transition: 0.3s;
+        }
+ .btn:hover {
+  background-color: #e07b39;
+  transform: translateY(-2px);
+        }
+.btn-outline {
+ background-color: transparent;
+ border: 2px solid #f4a261;
+ color: #f4a261;
+        }
+        .btn-outline:hover {
+ background-color: #f4a261;
+ color: #111;
+        }
+.filters {
+  display: flex;
+  justify-content: space-between;
+ align-items: center;
+ margin-bottom: 40px;
+ flex-wrap: wrap;
+ gap: 20px;
+        }
+
+        .category {
+ display: flex;
+ gap: 15px;
+ flex-wrap: wrap;
+        }
+.category-btn {
+   background-color: #1e1e1e;
+   color: #fff;
+  padding: 8px 20px;
+ border-radius: 20px;
+ transition: 0.3s;
+ cursor: pointer;
+        }
+.category-btn.active, .categorchiki-btn:hover {
+ background-color: #f4a261;
+  color: #111;
+        }
+        .search-sort {
+ display: flex;
+  gap: 15px;
+  align-items: center;
+        }
+.search-box {
+ background-color: #1e1e1e;
+ border-radius: 20px;
+   padding: 8px 15px;
+  display: flex;
+  align-items: center;
+        }
+.vibrat input {
+  background: none;
+  border: none;
+  color: #fff;
+ margin-left: 10px;
+   outline: none;
+   width: 200px;
+        }
+.vibrat {
+  background-color: #1e1e1e;
+   color: #fff;
+  border: none;
+  padding: 8px 15px;
+  border-radius: 20px;
+  outline: none;
+   cursor: pointer;
+        }
+.products-grid {
+ display: grid;
+ grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+   gap: 30px;
+        }
+  .product-box {
+  background-color: #1e1e1e;
+ border-radius: 20px;
+ padding: 20px;
+ text-align: center;
+ transition: transform 0.3s, box-shadow 0.3s;
+ overflow: hidden;
+        }
+  .product-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 10px 25px rgba(244, 162, 97, 0.5);
+        }
+.product-image {
+ width: 100%;
+ height: 400px;
+ object-fit: cover;
+ border-radius: 15px;
+  margin-bottom: 15px;
+        }
+ .product-box h3 {
+   color: #f4a261;
+   margin-bottom: 10px;
+   font-size: 1.3rem;
+        }
+.product-box p {
+  font-size: 0.95rem;
+  color: #ccc;
+  margin-bottom: 10px;
+        }
+        .product-price {
+  font-weight: 600;
+  font-size: 1.2rem;
+  color: #f4a261;
+  margin: 15px 0;
+        }
+ footer {
+  background-color: #111;
+  padding: 50px 0 20px;
+  color: #ccc;
+        }
+ .footer-content {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 40px;
+  margin-bottom: 40px;
+        }
+         .podval h3 {
+  color: #f4a261;
+  margin-bottom: 20px;
+  font-size: 1.2rem;
+        }
+ .podval ul li {
+  margin-bottom: 10px;
+        }
+ .podval ul li a:hover {
+   color: #f4a261;
+        }
+ .ssylki {
+  display: flex;
+  gap: 15px;
+  margin-top: 20px;
+        }
+  .ssylki a {
+ display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  background-color: #1e1e1e;
+  border-radius: 50%;
+  transition: 0.3s;
+        }
+.ssylki a:hover {
+ background-color: #f4a261;
+  transform: translateY(-3px);
+        }
+        .prava {
+ text-align: center;
+  padding-top: 20px;
+  border-top: 1px solid #333;
+        }
+        @media (max-width: 768px) {
+  .header-container {
+ flex-direction: column;
+ gap: 20px;
+            }
+  nav ul {
+ flex-wrap: wrap;
+ justify-content: center;
+            }
+ .section-title {
+ font-size: 2rem;
+            }
+ .filters {
+ flex-direction: column;
+ align-items: flex-start;
+            }
+ .sortirovka {
+     width: 100%;
+    justify-content: space-between;
+            }
+ .sortirovka input {
+  width: 150px;
+            }
+        }
+ .notification {
+   position: fixed;
+  top: 20px;
+  right: 20px;
+ background-color: #f4a261;
+ color: #111;
+ padding: 15px 25px;
+ border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+ z-index: 1000;
+  transform: translateX(150%);
+  transition: transform 0.3s ease;
+ }
+     .notification.show {
+            transform: translateX(0);
+        }
+
+
+
+.map-btn{
+display:inline-block;
+padding:6px 12px;
+font-size:14px;
+border-radius:15px;
+background:#f4a261;
+color:#111;
+margin-top:5px;
+}
+
+.map-btn:hover{
+background:#e07b39;
+}
+
+
+
+
+
+ </style>
+</head>
+<body>
+ <header>
+   <div class="osnovki">
+ <a href="index.html" class="logotipchik">Этно-Магазин</a>
+ <nav>
+   <ul>
+  <li><a href="index.html">Главная</a></li>
+ <li><a href="products.html" class="active">Товары</a></li>
+ <li><a href="cart.html">Корзина</a></li>
+ <li><a href="booking.html">Бронирование</a></li>
+ <li><a href="delivery.html">Доставка</a></li>
+ <li><a href="reviews.html">Отзывы</a></li>
+ </ul>
+ </nav>
+     
+</div>
+</header>
+
+<main>
+<section>
+  <div class="osnovki">
+  <h2 class="razdel">Все товары</h2>
+                
+ <div class="filters">
+  <div class="category">
+ <button class="category-btn active" category="all">Все</button>
+ <button class="category-btn" category="Одежда">Одежда</button>
+ <button class="category-btn" category="Аксессуары">Аксессуары</button>
+ <button class="category-btn" category="Украшения">Украшения</button>
+ <button class="category-btn" category="Декор">Декор</button>
+ </div>
+ <div class="sortirovka">
+  <div class="sortirovka">
+  <input type="text" id="searchInput" placeholder="Поиск товаров">
+ </div>
+                        
+ <select class="vibrat" id="sortSelect">
+     <option value="Популярность">По популярности</option>
+ <option value="Цена-возрастание">По цене (сначала дешевые)</option>
+ <option value="Цена-убывание">По цене (сначала дорогие)</option>
+ <option value="Новизна">По новизне</option>
+ </select>
+</div>
+ </div>
+                
+ <div class="products-grid" id="productsGrid">
+ <div class="product-box" category="Одежда" price="1500" popular="5">
+  <img src="https://i.pinimg.com/736x/78/2c/66/782c666a73ba00adc1115014b1cdc234.jpg" alt="Товар 1" class="product-image">
+ <h3>Товар 1</h3>
+ <p>Платье с традиционной вышивкой ручной работы. Красивые орнаменты и узоры.</p>
+ <div class="product-price">1500₽</div>
+ <button class="btn add-to-cart" name="Товар 1" price="1500">Добавить в корзину</button>
+ </div>
+                    
+                    
+    <div class="product-box" category="Аксессуары" price="2500" popular="4">
+ <img src="https://i.pinimg.com/736x/ee/81/d4/ee81d44be8071996c3bfdbd502fbb7ea.jpg" alt="Товар 2" class="product-image">
+ <h3>Товар 2</h3>
+ <p>Серьги "Лунное сияние" серебрянные серьги с жемчугом каждая деталь символизирует связь с женской энергией.</p>
+ <div class="product-price">2500₽</div>
+ <button class="btn add-to-cart" name="Товар 2"  price="2500">Добавить в корзину</button>
+ </div>
+                    
+<div class="product-box" category="Украшения" price="3000" popular="3">
+ <img src="https://i.pinimg.com/736x/5f/c3/b3/5fc3b392253430fecb3fdca9e103c505.jpg" alt="Товар 3" class="product-image">
+ <h3>Товар 3</h3>
+<p>Кольцо "Огненный дракон" Красное кольцо с красным камнем, традиционным орнаментом. Красный браслет из натурального сердолика</p>
+<div class="product-price">3000₽</div>
+<button class="btn add-to-cart" name="Товар 3" price="3000">Добавить в корзину</button>
+ </div>
+ <div class="product-box" category="Декор" price="2200" popular="2">
+ <img src="https://i.pinimg.com/736x/40/a9/d8/40a9d8ec2afb89ae3d65f8effc85b0d0.jpg" alt="Товар 4" class="product-image">
+ <h3>Товар 4</h3>
+ <p>Декорация для боз уй. Стильный и красивый декор </p>
+ <div class="product-price">2200₽</div>
+ <button class="btn add-to-cart" name="Товар 4" price="2200">Добавить в корзину</button>
+ </div>
+                    
+ <div class="product-box" category="Одежда" price="1800" popular="4">
+  <img src="https://i.pinimg.com/1200x/1d/1a/d5/1d1ad586a00636aaefacfb5d4d72e8b6.jpg" alt="Товар 5" class="product-image">
+ <h3>Товар 5</h3>
+ <p>Элегантный женский чапан из серой натуральной шерсти. Сшитый по старинным технологиям</p>
+ <div class="product-price">1800₽</div>
+ <button class="btn add-to-cart" name="Товар 5" price="1800">Добавить в корзину</button>
+ </div>
+                    
+<div class="product-box" category="Аксессуары" price="3200" popular="5">
+ <img src="https://i.pinimg.com/736x/99/d8/b1/99d8b127516fbc2458f6059a40f220ac.jpg" alt="Товар 6" class="product-image">
+<h3>Товар 6</h3>
+<p>Красивое украшение для волос с подвесками из красного сердолика.</p>
+<div class="product-price">3200₽</div>
+<button class="btn add-to-cart" name="Товар 6" price="3200">Добавить в корзину</button>
+</div>
+
+ 
+<div class="product-box" category="Одежда" price="7800" popular="5">
+<img src="https://i.pinimg.com/736x/e3/b1/ed/e3b1ed7839356bf3e2fd8585b33012fc.jpg" alt="Товар 7" class="product-image">
+<h3>Товар 7</h3>
+<p>Современный головной убор в стиле этно.</p>
+<div class="product-price">6300₽</div>
+<button class="btn add-to-cart" name="Товар 7" price="6300">Добавить в корзину</button>
+</div>
+            
+
+
+ <div class="product-box" category="Одежда" price="7800" popular="5">
+<img src="https://i.pinimg.com/736x/d5/8c/29/d58c296b9ccdb8ce0f2b025be442decb.jpg" alt="Товар 8" class="product-image">
+<h3>Товар 8</h3>
+<p>Красивый красный чапан из плотного материала.</p>
+<div class="product-price">7800₽</div>
+<button class="btn add-to-cart" name="Товар 8" price="7800">Добавить в корзину</button>
+</div>
+
+
+<div class="product-box" category="Декор" price="30000" popular="5">
+<img src="https://i.pinimg.com/736x/77/7d/64/777d649152c7a1f5dbb3228d8535688d.jpg" alt="Товар 9" class="product-image">
+<h3>Товар 9</h3>
+<p>Красивый Современный декор для интерьера.</p>
+<div class="product-price">30000₽</div>
+<button class="btn add-to-cart" name="Товар 9" price="30000">Добавить в корзину</button>
+</div>
+
+
+<div class="product-box" category="Украшения" price="3500" popular="5">
+<img src="https://i.pinimg.com/736x/ce/cb/1c/cecb1ce1a608e16c85302b568859cabc.jpg" alt="Товар 10" class="product-image">
+<h3>Товар 10</h3>
+<p>Серьги в этно стиле с жемчугом.</p>
+<div class="product-price">3500₽</div>
+<button class="btn add-to-cart" name="Товар 10" price="3500">Добавить в корзину</button>
+</div>
+
+<div class="product-box" category="Аксессуары" price="2700" popular="5">
+<img src="https://i.pinimg.com/1200x/31/51/4a/31514aed585e486229656601722faf29.jpg" alt="Товар 11" class="product-image">
+<h3>Товар 11</h3>
+<p>головной убор на волосы в виде сережек  .</p>
+<div class="product-price">2700₽</div>
+<button class="btn add-to-cart" name="Товар 11" price="2700">Добавить в корзину</button>
+  </div>
+</div>
+</section>
+</main>
+
+ <footer>
+<div class="osnovki">
+<div class="footer-content">
+<div class="podval">
+<h3>Этно-Магазин</h3>
+<p>Уникальные изделия ручной работы со всего мира. Мы предлагаем аутентичные товары, созданные мастерами с любовью к традициям.</p>
+
+</div>
+<div class="podval">
+<h3>Категории</h3>
+<ul>
+<li><a href="#">Одежда</a></li>
+<li><a href="#">Аксессуары</a></li>
+<li><a href="#">Украшения</a></li>
+<li><a href="#">Декор</a></li>
+</ul>
+</div>
+<div class="podval">
+<h3>Помощь</h3>
+<ul>
+<li><a href="delivery.html">Доставка</a></li>
+<li><a href="#">Оплата</a></li>
+<li><a href="reviews.html">Отзывы</a></li>
+</div>
+  <div class="podval">
+<h3>Контакты</h3>
+<ul>
+<li>Телефон: (501) 358-123</li>
+<li>
+<a href="https://www.instagram.com/peri_etno.kg?igsh=MWJ6amF5YzhudTJucw==" target="_blank">
+Instagram: @peri_etno.kg
+</a>
+</li>
+ <li>
+
+<li>
+Адрес: г. Бишкек, ул. Ахунбаева 109
+<br><br>
+<a href="https://maps.google.com/?q=Ахунбаева+109,+Бишкек"
+target="_blank"
+class="map-btn">
+📍 Карта
+</a>
+</li>
+      </ul>
+</div>
+<div class="prava">
+      <p>&copy; 2026 Этно-Магазин. Все права защищены.</p>
+</div>
+</div>
+ </footer>
+
+    
+ <div class="notification" id="notification">
+        Товар добавлен в корзину!
+    </div>
+
+    <script>
+        
+function showNotification() {
+const notification = document.getElementById('notification');
+notification.classList.add('show');
+            
+setTimeout(() => {
+notification.classList.remove('show');
+}, 3000);
+        }
+        
+document.querySelectorAll('.add-to-cart').forEach(button => {
+button.addEventListener('click', function() {
+                const name = this.getAttribute('name');
+                const price = this.getAttribute('price');
+                
+               
+let cart = JSON.parse(localStorage.getItem('cart')) || [];
+                cart.push({ name, price });
+                localStorage.setItem('cart', JSON.stringify(cart));
+                
+showNotification();
+            });
+        });
+        
+       
+        
+document.querySelectorAll('.category-btn').forEach(button => {
+    button.addEventListener('click', function() {
+        document.querySelectorAll('.category-btn').forEach(btn => {
+            btn.classList.remove('active');
+        });
+        this.classList.add('active');
+        
+        const category = this.getAttribute('category'); // Убрали data-
+        filterProducts(category);
+    });
+});
+        function filterProducts(category) {
+            const products = document.querySelectorAll('.product-box');
+            
+            products.forEach(product => {
+                if (category === 'all' || product.getAttribute('category') === category) {
+                    product.style.display = 'block';
+                } else {
+                    product.style.display = 'none';
+                }
+            });
+        }
+        document.getElementById('searchInput').addEventListener('input', function() {
+const searchTerm = this.value.toLowerCase();
+const products = document.querySelectorAll('.product-box');
+            
+products.forEach(product => {
+const title = product.querySelector('h3').textContent.toLowerCase();
+const description = product.querySelector('p').textContent.toLowerCase();
+                
+if (title.includes(searchTerm) || description.includes(searchTerm)) {
+product.style.display = 'block';
+} else {
+product.style.display = 'none';
+                }
+            });
+        });
+      document.getElementById('sortSelect').addEventListener('change', function() {
+const sortBy = this.value;
+const productsGrid = document.getElementById('productsGrid');
+const products = Array.from(document.querySelectorAll('.product-box'));
+            
+switch(sortBy) {
+case 'Цена-возрастание':
+products.sort((a, b) => {
+return parseInt(a.getAttribute('price')) - parseInt(b.getAttribute('price'));
+});
+break;
+case 'Цена-убывание':
+products.sort((a, b) => {
+return parseInt(b.getAttribute('price')) - parseInt(a.getAttribute('price'));
+});
+break;
+         case 'Популярность':
+products.sort((a, b) => {
+return parseInt(b.getAttribute('popular')) - parseInt(a.getAttribute('popular'));
+});
+break;
+case 'Новизна':
+
+  products.sort(() => Math.random() - 0.5);
+                    break;
+            }
+            productsGrid.innerHTML = '';
+            products.forEach(product => {
+                productsGrid.appendChild(product);
+            });
+        });
+        document.querySelectorAll('.page-btn').forEach(button => {
+            button.addEventListener('click', function() {
+if (this.textContent === '→') {
+
+document.querySelectorAll('.page-btn').forEach(btn => {
+btn.classList.remove('active');
+});
+document.querySelectorAll('.page-btn')[1].classList.add('active');
+} else {
+document.querySelectorAll('.page-btn').forEach(btn => {
+btn.classList.remove('active');
+});
+this.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
